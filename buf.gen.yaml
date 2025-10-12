@@ -1,0 +1,6 @@
+version: v2
+plugins:
+  - remote: buf.build/community/stephenh-ts-proto:v2.6.1
+    out: rpc/gen
+    opt:
+      - nestJs=true

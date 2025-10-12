@@ -1,0 +1,39 @@
+networks:
+  technobin-internal:
+    name: technobin-internal
+    driver: bridge
+  technobin-network:
+    name: technobin-network
+    driver: bridge
+
+services:
+  app:
+    container_name: technobin-backend
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    restart: always
+    tty: true
+    environment:
+      - NODE_ENV=dev
+    ports:
+      - '3001:3000'
+      - '9229:9229'
+      - '50051:50051'
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    depends_on:
+      - mongo-db
+    networks:
+      - technobin-internal
+      - technobin-network
+
+  mongo-db:
+    image: mongo:7
+    container_name: mongo-db
+    restart: always
+    ports:
+      - '27017:27017'
+    networks:
+      - technobin-internal

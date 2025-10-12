@@ -1,0 +1,29 @@
+# Node modules
+node_modules
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Build output
+dist
+
+# Environment files
+.env
+.env.*
+
+# Docker files
+Dockerfile*
+docker-compose*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.swp
+*.swo
+.idea
+.vscode
+*.iml
