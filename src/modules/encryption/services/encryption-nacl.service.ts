@@ -32,7 +32,7 @@ export class EncryptionNaclService implements IEncryptionService {
   }
 
   decrypt(params: string): Record<string, unknown> {
-    const privateKeyBase64 = this.configService.get<string>('privateKey');
+    const privateKeyBase64 = this.configService.get<string>('privateKey')!;
     const privateKey = base64.decode(privateKeyBase64);
 
     const messageBytes = base64Url.decode(params);

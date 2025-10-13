@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import { TentantType } from '../core/tenant/types/tenant.type';
-import { UserService } from '../core/user/user.service';
+import { TentantType } from '@modules/tenant/types/tenant.type';
 import { LoginParams, LoginResponse } from './types/login.type';
 import { LoggerUtil } from '@app/utils/logger.util';
-import * as bcrypt from 'bcrypt';
+import { UserService } from '@modules/user/user.service';
 
 @Injectable()
 export class AuthService {
@@ -16,12 +15,6 @@ export class AuthService {
   ) {}
 
   async validateAndLogin(login: LoginParams): Promise<LoginResponse> {
-    LoggerUtil.info('Iniciando validação e login', {
-      module: 'Auth',
-      method: 'validateAndLogin',
-      email: login.email,
-    });
-
     try {
       LoggerUtil.info('Buscando usuário no banco de dados', {
         module: 'Auth',
@@ -30,26 +23,13 @@ export class AuthService {
         email: login.email,
       });
 
-      // Find user by email and then compare hashed password
-      const user = await this.userService.find({ email: login.email });
+      const user = await this.userService.find({
+        email: login.email,
+        password: login.password,
+      });
 
       if (!user) {
         LoggerUtil.warn('Login falhou - credenciais inválidas', {
-          module: 'Auth',
-          email: login.email,
-          reason: 'Invalid credentials',
-        });
-        throw new Error('Invalid credentials');
-      }
-
-      const passwordMatches = await bcrypt.compare(
-        login.password,
-        // user.password is expected to be hashed
-        (user as any).password,
-      );
-
-      if (!passwordMatches) {
-        LoggerUtil.warn('Login falhou - senha incorreta', {
           module: 'Auth',
           email: login.email,
           reason: 'Invalid credentials',

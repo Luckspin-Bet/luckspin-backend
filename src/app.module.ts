@@ -1,17 +1,14 @@
 import configuration from '@app/config/env.config';
 import { MongoDbModule } from '@app/database/mongodb/mongodb.module';
-import { AclModule } from '@app/modules/acl/acl.module';
-import { AuthController } from '@app/modules/auth/auth.controller';
-import { AuthModule } from '@app/modules/auth/auth.module';
-import { CoreModule } from '@app/modules/core/core.module';
-import { TenantModule } from '@app/modules/core/tenant/tenant.module';
-import { HealthController } from '@app/modules/health/health.controller';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { Logger, LoggerModule } from 'nestjs-pino';
+import { AuthModule } from './modules/auth/auth.module';
+import { EncryptionModule } from './modules/encryption/encryption.module';
+import { GameModule } from './modules/game/game.module';
+import { TenantModule } from './modules/tenant/tenant.module';
+import { UserModule } from './modules/user/user.module';
 import { TraceMiddleware } from './middlewares/trace.middleware';
-import { AuditModule } from './modules/audit/audit.module';
-import { UserModule } from './modules/core/user/user.module';
 import { LoggerUtil } from './utils/logger.util';
 
 @Module({
@@ -19,19 +16,20 @@ import { LoggerUtil } from './utils/logger.util';
     ConfigModule.forRoot({
       load: [configuration],
       isGlobal: true,
+      cache: true,
     }),
     LoggerModule.forRoot({
       pinoHttp: {},
     }),
     MongoDbModule,
-    CoreModule,
     AuthModule,
-    AclModule,
+    EncryptionModule,
     TenantModule,
+    GameModule,
     UserModule,
-    AuditModule,
   ],
-  controllers: [AuthController, HealthController],
+  controllers: [],
+  providers: [],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

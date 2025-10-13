@@ -6,7 +6,12 @@ export class LoginDto {
   @IsEmail()
   email: string;
 
-  @ApiProperty({ example: '********', type: 'string', minLength: 8, description: 'Senha do usuário', writeOnly: true })
+  @ApiProperty({
+    example: '********',
+    type: 'string',
+    description: 'User password',
+    writeOnly: true,
+  })
   @IsNotEmpty()
   @IsString()
   password: string;

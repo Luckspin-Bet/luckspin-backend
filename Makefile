@@ -1,4 +1,9 @@
-proto:
-	buf generate
+up:
+	docker compose up -d
 
-.PHONY: proto
+up-build:
+	docker compose up -d --build
+
+down:
+	docker compose down
+

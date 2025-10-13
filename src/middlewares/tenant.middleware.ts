@@ -1,5 +1,10 @@
-import { CoreService } from '@app/modules/core/core.service';
-import { Injectable, NestMiddleware } from '@nestjs/common';
+import { TenantService } from '@modules/tenant/tenant.service';
+import {
+  BadRequestException,
+  Injectable,
+  NestMiddleware,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
 
 export type TenantRequest = {
@@ -10,19 +15,22 @@ export type TenantRequest = {
 
 @Injectable()
 export class TenantMiddleware implements NestMiddleware {
-  constructor(private readonly coreService: CoreService) {}
+  constructor(private readonly tenantService: TenantService) {}
 
   async use(req: Request, res: Response, next: NextFunction) {
     try {
-      const slug = req.headers['x-tenant-id'];
-      const tenant = await this.coreService.findTenantBySlug(slug.toString());
+      const slug = req.headers['x-tenant-id']?.toString();
+      if (!slug) {
+        throw new BadRequestException('Tenant header is missing');
+      }
+      const tenant = await this.tenantService.getTenantBySlug(slug);
 
       if (!tenant) {
-        return res.status(400).json({ error: 'Invalid Tenant' });
+        throw new UnauthorizedException('Invalid Tenant');
       }
 
       const tenantData: TenantRequest = {
-        id: tenant._id.toString(),
+        id: tenant.slug,
         dbName: tenant.dbName,
       };
       req['tenant'] = tenantData;

@@ -14,8 +14,8 @@ COPY package.json ./
 
 COPY . . 
 
-RUN  chown -R node:node /usr/src/app
+# RUN  chown -R node:node /usr/src/app
 
-RUN pnpm install
+# RUN pnpm install
 
 # CMD ["pnpm", "run", "start:debug"]

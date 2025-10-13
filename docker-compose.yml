@@ -1,14 +1,14 @@
 networks:
-  technobin-internal:
-    name: technobin-internal
+  template-internal:
+    name: template-internal
     driver: bridge
-  technobin-network:
-    name: technobin-network
+  template-network:
+    name: template-network
     driver: bridge
 
 services:
   app:
-    container_name: technobin-backend
+    container_name: template-backend
     build:
       context: .
       dockerfile: Dockerfile.local
@@ -26,8 +26,8 @@ services:
     depends_on:
       - mongo-db
     networks:
-      - technobin-internal
-      - technobin-network
+      - template-internal
+      - template-network
 
   mongo-db:
     image: mongo:7
@@ -36,4 +36,4 @@ services:
     ports:
       - '27017:27017'
     networks:
-      - technobin-internal
+      - template-internal

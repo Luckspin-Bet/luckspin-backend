@@ -10,7 +10,7 @@ export class EncryptionServiceRSA implements IEncryptionService {
     const buffer = Buffer.from(JSON.stringify(params.data), 'utf8');
     const encrypted = crypto.publicEncrypt(
       {
-        key: params.publicKey.toString(),
+        key: params?.publicKey!.toString(),
         padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
         oaepHash: 'sha256',
       },

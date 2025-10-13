@@ -24,34 +24,14 @@
 ## Description
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-This project provides the foundation for building a casino game provider, using:
-- NestJS as the backend framework
-- MongoDB as the primary database
-- Docker and Docker Compose for container orchestration
-- Hot reload + debugging via ts-node-dev
 
-## ⚙️ Requirements
-- [Docker](https://www.docker.com/)
-- [Docker Compose](https://docs.docker.com/compose/)
-
-## 🚀 Running the Project with Docker
-### Start the environment (API + MongoDB)
-```bash
-$ docker-compose up --build
-```
-The application will be available at:
-
-🛠️ NestJS API: http://localhost:3000
-
-🧠 MongoDB: available at mongodb://localhost:27017/admin
-
-## 🚀 Running the Project local
+## Project setup
 
 ```bash
 $ pnpm install
 ```
 
-### Compile and run the project
+## Compile and run the project
 
 ```bash
 # development
@@ -64,7 +44,7 @@ $ pnpm run start:dev
 $ pnpm run start:prod
 ```
 
-### Run tests
+## Run tests
 
 ```bash
 # unit tests

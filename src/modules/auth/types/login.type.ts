@@ -1,4 +1,4 @@
-import { TentantType } from '@app/modules/core/tenant/types/tenant.type';
+import { TentantType } from '@modules/tenant/types/tenant.type';
 
 export type LoginResponse = {
   access_token: string;

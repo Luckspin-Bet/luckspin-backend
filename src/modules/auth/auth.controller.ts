@@ -1,10 +1,9 @@
 import { EnvironmentVariables } from '@app/config/env-vars.config';
-import { Public } from '@app/decorators/public-route.decorator';
 import { Body, Controller, Post, Res } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dtos/login.dto';
-import { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -13,7 +12,6 @@ export class AuthController {
     private readonly configService: ConfigService<EnvironmentVariables>,
   ) {}
 
-  @Public()
   @Post('login')
   async login(@Body() body: LoginDto, @Res() res: Response) {
     try {
@@ -24,7 +22,6 @@ export class AuthController {
     }
   }
 
-  @Public()
   @Post('debug')
   debugEnv() {
     return {
