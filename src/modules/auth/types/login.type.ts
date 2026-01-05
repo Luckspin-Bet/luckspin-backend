@@ -1,5 +1,3 @@
-import { TentantType } from '@modules/tenant/types/tenant.type';
-
 export type LoginResponse = {
   access_token: string;
   user: {
@@ -7,7 +5,6 @@ export type LoginResponse = {
     name: string;
     permissions: string[];
   };
-  tenant: TentantType;
 };
 
 export type LoginParams = {

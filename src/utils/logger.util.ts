@@ -5,10 +5,8 @@ export interface LogContext {
   module?: string;
   method?: string;
   userId?: string;
-  tenantId?: string;
   gameId?: string;
   channelId?: string;
-  operatorId?: string;
   [key: string]: any;
 }
 

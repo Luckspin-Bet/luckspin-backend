@@ -15,7 +15,6 @@ import {
 import {
   ApiBearerAuth,
   ApiBody,
-  ApiHeader,
   ApiOperation,
   ApiParam,
   ApiResponse,
@@ -29,11 +28,6 @@ import { GameService } from './game.service';
 @ApiBearerAuth('JWT')
 @UseGuards(JwtAuthGuard)
 @Controller('games')
-@ApiHeader({
-  name: 'x-tenant-id',
-  description: 'Tenant ID para multi-tenancy',
-  required: true,
-})
 export class GameController {
   constructor(private readonly gameService: GameService) {}
 

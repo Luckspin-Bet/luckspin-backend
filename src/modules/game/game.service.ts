@@ -1,12 +1,11 @@
 import { Game } from '@app/modules/game/game.schema';
-import { PROVIDER } from '@app/providers/enums/providers.enum';
 import { LoggerUtil } from '@app/utils/logger.util';
 import {
   BadRequestException,
-  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CreateGameDto } from './dto/create-game.dto';
 import { UpdateGameDto } from './dto/update-game.dto';
@@ -14,7 +13,7 @@ import { UpdateGameDto } from './dto/update-game.dto';
 @Injectable()
 export class GameService {
   constructor(
-    @Inject(PROVIDER.GAME_MODEL) private readonly gameModel: Model<Game>,
+    @InjectModel(Game.name) private readonly gameModel: Model<Game>,
   ) {}
 
   async create(dto: CreateGameDto) {

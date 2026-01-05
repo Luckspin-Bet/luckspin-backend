@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import { TentantType } from '@modules/tenant/types/tenant.type';
 import { LoginParams, LoginResponse } from './types/login.type';
 import { LoggerUtil } from '@app/utils/logger.util';
 import { UserService } from '@modules/user/user.service';
@@ -41,7 +40,6 @@ export class AuthService {
         module: 'Auth',
         userId: user.public_id,
         email: user.email,
-        tenantId: user.tenant ? String(user.tenant) : undefined,
       });
 
       const response = {
@@ -56,14 +54,12 @@ export class AuthService {
           name: user.name,
           permissions: user.permissions,
         },
-        tenant: user.tenant as unknown as TentantType,
       };
 
       LoggerUtil.info('Login realizado com sucesso', {
         module: 'Auth',
         userId: user.public_id,
         email: user.email,
-        tenantId: user.tenant ? String(user.tenant) : undefined,
       });
 
       return response;

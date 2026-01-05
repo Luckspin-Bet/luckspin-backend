@@ -6,13 +6,12 @@ import { CreateUserDto as UserDto } from './dto/create-user.dto';
 import { Role } from '@app/modules/user/role.schema';
 import { v4 as uuidv4 } from 'uuid';
 import { LoggerUtil } from '@app/utils/logger.util';
-import { HUB_CORE } from '@app/database/mongodb/mongoose.constants';
 
 @Injectable()
 export class UserService {
   constructor(
-    @InjectModel(User.name, HUB_CORE) private readonly userModel: Model<User>,
-    @InjectModel(Role.name, HUB_CORE) private readonly roleModel: Model<Role>,
+    @InjectModel(User.name) private readonly userModel: Model<User>,
+    @InjectModel(Role.name) private readonly roleModel: Model<Role>,
   ) {}
 
   async find(params: Record<string, unknown>): Promise<User | null> {
@@ -24,10 +23,7 @@ export class UserService {
         searchParams: params,
       });
 
-      const user = await this.userModel
-        .findOne(params)
-        .populate('tenant')
-        .exec();
+      const user = await this.userModel.findOne(params).exec();
 
       LoggerUtil.info('Usuário encontrado com sucesso', {
         module: 'User',
@@ -91,7 +87,7 @@ export class UserService {
         publicId: userData.public_id,
       });
 
-      const result = await this.userModel.insertOne(userData);
+      const result = await this.userModel.create(userData);
 
       LoggerUtil.info('Usuário criado com sucesso', {
         module: 'User',
@@ -131,10 +127,7 @@ export class UserService {
         userId: id,
       });
 
-      const result = await this.userModel
-        .findById(id)
-        .populate('tenant')
-        .exec();
+      const result = await this.userModel.findById(id).exec();
 
       LoggerUtil.info('Usuário encontrado com sucesso', {
         module: 'User',
