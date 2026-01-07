@@ -1,8 +1,8 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateUserDto {
-  @ApiProperty({ example: 'user email' })
+  @ApiProperty({ example: 'user@email.com' })
   @IsNotEmpty()
   @IsString()
   email: string;
@@ -17,13 +17,8 @@ export class CreateUserDto {
   @IsString()
   password: string;
 
-  @ApiProperty({ example: 'role' })
+  @ApiProperty({ example: 'admin' })
   @IsNotEmpty()
   @IsString()
   role: string;
-
-  @ApiPropertyOptional({ example: 'tenant' })
-  @IsOptional()
-  @IsString()
-  tenant_id: string;
 }

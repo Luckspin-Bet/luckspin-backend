@@ -1,23 +1,17 @@
-import { TenantMiddleware } from '@app/middlewares/tenant.middleware';
 import { EncryptionModule } from '@modules/encryption/encryption.module';
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
 import { GameController } from './game.controller';
 import { GameService } from './game.service';
-import { TenantModelsProvider } from '@app/providers/tenant-model.provider';
-import { TenantConnectionProvider } from '@app/providers/tenant-connection.provider';
-import { TenantModule } from '../tenant/tenant.module';
+import { Game, GameSchema } from './game.schema';
 
 @Module({
-  imports: [EncryptionModule, TenantModule],
-  providers: [
-    GameService,
-    TenantModelsProvider.gameModel,
-    TenantConnectionProvider,
+  imports: [
+    EncryptionModule,
+    MongooseModule.forFeature([{ name: Game.name, schema: GameSchema }]),
   ],
+  providers: [GameService],
   controllers: [GameController],
+  exports: [GameService],
 })
-export class GameModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer.apply(TenantMiddleware).forRoutes(GameController);
-  }
-}
+export class GameModule {}

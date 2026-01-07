@@ -6,7 +6,6 @@ import { Logger, LoggerModule } from 'nestjs-pino';
 import { AuthModule } from './modules/auth/auth.module';
 import { EncryptionModule } from './modules/encryption/encryption.module';
 import { GameModule } from './modules/game/game.module';
-import { TenantModule } from './modules/tenant/tenant.module';
 import { UserModule } from './modules/user/user.module';
 import { TraceMiddleware } from './middlewares/trace.middleware';
 import { LoggerUtil } from './utils/logger.util';
@@ -24,7 +23,6 @@ import { LoggerUtil } from './utils/logger.util';
     MongoDbModule,
     AuthModule,
     EncryptionModule,
-    TenantModule,
     GameModule,
     UserModule,
   ],
