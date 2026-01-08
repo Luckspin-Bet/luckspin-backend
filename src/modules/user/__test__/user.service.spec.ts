@@ -7,14 +7,14 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-import { UserService } from './user.service';
-import { User } from './user.schema';
-import { Role } from './role.schema';
-import { ProfileAudit, AuditAction } from './schemas/profile-audit.schema';
-import { AccountStatus } from './enums/account-status.enum';
-import { UserRole } from './enums/role.enum';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { UserService } from '../user.service';
+import { User } from '../user.schema';
+import { Role } from '../role.schema';
+import { ProfileAudit, AuditAction } from '../schemas/profile-audit.schema';
+import { AccountStatus } from '../enums/account-status.enum';
+import { UserRole } from '../enums/role.enum';
+import { CreateUserDto } from '../dto/create-user.dto';
+import { UpdateUserDto } from '../dto/update-user.dto';
 
 // Mock uuid
 jest.mock('uuid', () => ({

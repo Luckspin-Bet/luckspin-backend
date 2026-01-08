@@ -1,11 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { UserController } from './user.controller';
-import { UserService } from './user.service';
-import { AccountStatus } from './enums/account-status.enum';
-import { UserRole } from './enums/role.enum';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto, UpdateConsentDto, ChangePasswordDto } from './dto/update-user.dto';
-import { ChangeStatusDto, ListUsersQueryDto } from './dto/admin-user.dto';
+import { UserController } from '../user.controller';
+import { UserService } from '../user.service';
+import { AccountStatus } from '../enums/account-status.enum';
+import { UserRole } from '../enums/role.enum';
+import { CreateUserDto } from '../dto/create-user.dto';
+import { UpdateUserDto, UpdateConsentDto, ChangePasswordDto } from '../dto/update-user.dto';
+import { ChangeStatusDto, ListUsersQueryDto } from '../dto/admin-user.dto';
 import { Request } from 'express';
 import { Types } from 'mongoose';
 

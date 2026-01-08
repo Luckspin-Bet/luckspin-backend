@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { Reflector } from '@nestjs/core';
 import { ExecutionContext, ForbiddenException } from '@nestjs/common';
-import { RolesGuard } from './roles.guard';
+import { RolesGuard } from '../roles.guard';
 import { UserRole } from '@app/modules/user/enums/role.enum';
 import { ROLES_KEY } from '@app/decorators/roles.decorator';
 
