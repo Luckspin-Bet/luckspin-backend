@@ -3,6 +3,7 @@ export type LoginResponse = {
   user: {
     email: string;
     name: string;
+    role: string;
     permissions: string[];
   };
 };

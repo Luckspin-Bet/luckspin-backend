@@ -15,17 +15,17 @@ export class AuthService {
 
   async validateAndLogin(login: LoginParams): Promise<LoginResponse> {
     try {
-      LoggerUtil.info('Buscando usuário no banco de dados', {
+      LoggerUtil.info('Validando credenciais do usuário', {
         module: 'Auth',
-        operation: 'find',
+        operation: 'validateCredentials',
         collection: 'users',
         email: login.email,
       });
 
-      const user = await this.userService.find({
-        email: login.email,
-        password: login.password,
-      });
+      const user = await this.userService.validateCredentials(
+        login.email,
+        login.password,
+      );
 
       if (!user) {
         LoggerUtil.warn('Login falhou - credenciais inválidas', {
@@ -44,7 +44,12 @@ export class AuthService {
 
       const response = {
         access_token: this.jwtService.sign(
-          { ...login, public_id: user.public_id, role: user.permissions },
+          {
+            public_id: user.public_id,
+            email: user.email,
+            role: user.role,
+            permissions: user.permissions,
+          },
           {
             secret: this.configService.get('jwtSecret'),
           },
@@ -52,6 +57,7 @@ export class AuthService {
         user: {
           email: user.email,
           name: user.name,
+          role: user.role,
           permissions: user.permissions,
         },
       };
